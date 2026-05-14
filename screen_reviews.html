@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f8f9ff",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#798ab8",
+                    "primary": "#000c2b",
+                    "on-background": "#0b1c30",
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#213145",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#004f55",
+                    "secondary-container": "#11edff",
+                    "secondary": "#006971",
+                    "surface-container-high": "#dce9ff",
+                    "surface-container": "#e5eeff",
+                    "surface-variant": "#d3e4fe",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-container": "#888b8d",
+                    "on-primary-fixed-variant": "#35466f",
+                    "primary-container": "#0f224a",
+                    "outline": "#75777f",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-fixed": "#88f3ff",
+                    "surface-dim": "#cbdbf5",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b5c6f7",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "outline-variant": "#c5c6d0",
+                    "on-primary-fixed": "#051941",
+                    "primary-fixed": "#dae2ff",
+                    "tertiary-fixed": "#e0e3e5",
+                    "on-surface-variant": "#45464e",
+                    "on-surface": "#0b1c30",
+                    "surface-tint": "#4d5d89",
+                    "inverse-primary": "#b5c6f7",
+                    "secondary-fixed-dim": "#00dbec",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#0b0f10",
+                    "surface-container-highest": "#d3e4fe",
+                    "background": "#f8f9ff",
+                    "tertiary-container": "#212426",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#001f23",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface-bright": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#006870"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "grid-margin": "auto",
+                    "max-width": "1280px",
+                    "section-padding": "120px",
+                    "component-gap": "24px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "button": ["Inter"],
+                    "h1": ["Inter"],
+                    "h3": ["Inter"],
+                    "h2": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600"}],
+                    "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-gray-100 dark:border-slate-800 shadow-[0_10px_40px_rgba(15,34,74,0.05)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-bold text-[#0f224a] dark:text-white font-h1">Dentech Premium</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#0f224a] dark:hover:text-white transition-colors font-medium tracking-tight" href="#">Services</a>
+<a class="text-cyan-500 font-semibold border-b-2 border-cyan-500 pb-1 font-medium tracking-tight" href="#">Reviews</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#0f224a] dark:hover:text-white transition-colors font-medium tracking-tight" href="#">Location</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#0f224a] dark:hover:text-white transition-colors font-medium tracking-tight" href="#">About</a>
+</nav>
+<button class="bg-secondary-container text-primary font-button px-6 py-3 rounded-lg hover:scale-105 transition-transform duration-200 active:opacity-80">Book Now</button>
+</div>
+</header>
+<main class="pt-[120px]">
+<section class="max-w-7xl mx-auto px-8 py-section-padding text-center">
+<span class="text-secondary font-label-sm uppercase tracking-widest mb-4 block">Patient Voices</span>
+<h1 class="font-h1 text-h1 text-on-background mb-6">Experience the Transformation</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Discover why hundreds of patients trust Dentech Premium for their dental health. From clinical excellence to compassionate care, read their success stories.</p>
+</section>
+<section class="max-w-7xl mx-auto px-8 pb-section-padding">
+<div class="columns-1 md:columns-2 lg:columns-3 gap-component-gap space-y-component-gap">
+<div class="break-inside-avoid bg-white p-8 rounded-xl border border-gray-100 shadow-[0_30px_40px_rgba(15,34,74,0.04)] hover:border-secondary transition-colors duration-300 group">
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A professional headshot of a smiling woman in her early 30s, looking confident and happy. She is set against a clean, soft-focus background of a modern dental office with bright, high-key lighting. The overall mood is clinical yet warm, aligning with the corporate modern aesthetic of Dentech Premium with subtle cyan undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcfSwkdTxupn7BAiwGdhfYvCDfj_rZcBguFjpWaUjP_4xWvAmPx3Qaps6e3g3RZU3MpCzJzH5HFQ7DW0vU8oLd__cH6g33VQRP3Mp46I7Rk1aObM4RNk29ZTW6nluxFwS1LuTSiD8VBI_u_yYDUDGIcrEmCvl_MvFHqKaeVkBxNASuT5LTjzzzaO6cZNADCWsOSGyMZvNVPl8dpeh_XiiblZfVbBjirr43MVq60O9NNgfITccT-mMvQ1fVcs8GGJFJHWX7gHYtiU0"/>
+<div>
+<h3 class="font-h3 text-h3 text-primary">Sarah Jenkins</h3>
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-4">"The high-tech approach at Dentech completely changed my perspective on dental visits. My veneers look incredibly natural, and the process was entirely painless. Truly a premium experience."</p>
+<span class="text-label-sm font-label-sm text-secondary">Procedure: Cosmetic Veneers</span>
+</div>
+<div class="break-inside-avoid bg-white p-8 rounded-xl border border-gray-100 shadow-[0_30px_40px_rgba(15,34,74,0.04)] hover:border-secondary transition-colors duration-300 group">
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A portrait of a middle-aged man with a genuine smile, radiating health and confidence. The lighting is soft and professional, highlighting his bright smile in a clean, minimalist dental studio setting. The color palette features whites and deep blues, reflecting a high-end medical environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2rb21LIKHTPKGsAPwaXwiljYKa7Jkq-7eZK5kpg96eBHdpe-LP03hAx59gbpYJ3QZaHD8JVuL7oS60BTQJSX6FRwfNt8Sy9eEgjDHFLyko_6z_o4aNwO3_ITIVTdDV8VaLsxVrKAqE9SSWaPZWMrYJRZ9iZ5NupnJV6KWKPBiM4xsh4dZZoRIVB1lL-20U33tdgunp6IHft0fogkXX6VP5y526t65B-59BpmTtcYToSymQMdl4ILB1VOfeG2WDj1qTXLo2I6b84U"/>
+<div>
+<h3 class="font-h3 text-h3 text-primary">David Miller</h3>
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-4">"I came in for emergency care and was blown away by the efficiency. The team used 3D imaging to show me exactly what was happening. I felt completely informed and in good hands."</p>
+<span class="text-label-sm font-label-sm text-secondary">Procedure: Emergency Root Canal</span>
+</div>
+<div class="break-inside-avoid bg-white p-8 rounded-xl border border-gray-100 shadow-[0_30px_40px_rgba(15,34,74,0.04)] hover:border-secondary transition-colors duration-300 group">
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A portrait of a young professional woman smiling broadly. She is positioned in a bright, modern office with soft daylight and clean architectural lines. The image is crisp and clear, conveying a sense of health and dental perfection in a premium, spa-like clinic environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqcvQ0VOyudn6ZQNPaRT47vbTMaR11hAqy9wNOYWPDxXoVtwfG_zKxPiYzR7NMnbjdU7JfVSQZ_8gVzg2_CwCz7mTeEIhRQQbRy-Qxzyr3C_ANIn5U1NCAomwreD6xDmn_-aUVOMYNcXKoD9-3wb6u_pkYzHqWYu69k8HHcdx9JMOM1-X282DtefxPbxRJF_eYc72T8-Rrofsgy8hbTAGcGhUq1_Av0pN8yEQayU7P5Ozt4K0zfkhW-jvD2D1WznghnR6j5FWBVdE"/>
+<div>
+<h3 class="font-h3 text-h3 text-primary">Elena Rodriguez</h3>
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-4">"Best dental experience I've ever had. The staff is so welcoming, and the clinic feels more like a high-end spa than a dentist's office. My whitening results are spectacular."</p>
+<span class="text-label-sm font-label-sm text-secondary">Procedure: Laser Whitening</span>
+</div>
+<div class="break-inside-avoid bg-white p-8 rounded-xl border border-gray-100 shadow-[0_30px_40px_rgba(15,34,74,0.04)] hover:border-secondary transition-colors duration-300 group">
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A close-up portrait of a mature man with a warm, friendly expression and a bright, healthy smile. The background is a minimalist medical office with soft, diffused lighting that creates a peaceful and trustworthy atmosphere. The image emphasizes the high-quality results of restorative dentistry." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDylC_AGs0flpYuqpD0ImNgLGu3PWzvL3UpxZdElaP_692a_MYEMGqojOEOu3-BQ-Ca5OCfONWa5lCj_VQl2sujNm9mCBwBrljIIHFAnQLo6hiiD9q40oiJ_-MA59h69y26JWZ9XtJfsiRY5VEZRkAt42RgnPIrPwMKh8mHTqOT3Ztq_5Xu8tRZbN63od6MO5Y7tiVvqp47xvlkBA-Ej6iLttiS2u3FTO_pGKSvPtZYHtXuttMpNhCWkM0u2oSS95Kt_I6nSPmHL_4"/>
+<div>
+<h3 class="font-h3 text-h3 text-primary">Marcus Thorne</h3>
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-4">"The precision and attention to detail during my implant procedure were remarkable. Dentech Premium truly lives up to its name. The digital workflow made the whole process seamless."</p>
+<span class="text-label-sm font-label-sm text-secondary">Procedure: Dental Implants</span>
+</div>
+<div class="break-inside-avoid bg-white p-8 rounded-xl border border-gray-100 shadow-[0_30px_40px_rgba(15,34,74,0.04)] hover:border-secondary transition-colors duration-300 group">
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A portrait of a smiling woman with clear, healthy skin and a perfect smile. She is in a high-tech dental clinic with soft ambient lighting. The background features blurred modern medical equipment in shades of white and light blue, creating a high-tech compassionate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDchwP9QZrudKg-lJWtU-ZTdeW5dYIL5V7WY6Uw0Rz36ckRmnkHWzRfDSlVE-QosLktwmDMVVdvHRONmN3ZvXwVVhMmfLQz76vu_FUb3_hUgprNXH4UwBLbbt0ZH8TmqYgm1n4CGQ8xkUtlQJeaXgdHs9xYKKvcaw5H1bwUTNXg7qyUpUeJq506_eTBOR7IdxDCCYemCOqF2n4EZPIuiwk2zbDcY2eZYCom4ECfID2zcVQuPYLsbxQumuDB838WsPySGkFDSO490qg"/>
+<div>
+<h3 class="font-h3 text-h3 text-primary">Sophie Chen</h3>
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-4">"Invisalign with Dentech was such a smooth journey. Every appointment was on time, and the tracking technology kept me motivated. My smile has never looked better."</p>
+<span class="text-label-sm font-label-sm text-secondary">Procedure: Invisalign Journey</span>
+</div>
+<div class="break-inside-avoid bg-white p-8 rounded-xl border border-gray-100 shadow-[0_30px_40px_rgba(15,34,74,0.04)] hover:border-secondary transition-colors duration-300 group">
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A portrait of a smiling man in his 40s, exuding confidence and health. He is set against a clean, modern medical office backdrop with bright, high-key lighting. The style is professional and minimalist, with a cool-toned palette that emphasizes hygiene and modern technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYwQ7H3g77pFm31f3jqQs3wAF-TzlBN3sDiw26Fku1Aky1apmOLVQVLjgWLLeBpGtteUrSU5WlPz_TBm-g687TpEz2IDoOP6AJagom_Ky71b0lJHEBmfE3-1zerRgkjpXkssEZIcAXFNgA1HQnlnJEuDWQVGfuR0iFSYTvUPnwx9K6gHr0ZMb9LMRisKuaGFdhQQ4bnwTfxK4ddkBVPZ6pAZa5BgJAlqjQdv_Yrvl0q895yBN8trh9IEMiUdLVNzQKcGn7mEGzdVE"/>
+<div>
+<h3 class="font-h3 text-h3 text-primary">James Wilson</h3>
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-4">"The standard of hygiene and clinical precision here is unmatched. They make sure you are comfortable at every step. I've recommended Dentech to all my colleagues."</p>
+<span class="text-label-sm font-label-sm text-secondary">Procedure: Routine Check-up</span>
+</div>
+</div>
+</section>
+<section class="bg-surface-container py-section-padding">
+<div class="max-w-3xl mx-auto px-8 bg-white rounded-2xl p-12 shadow-[0_40px_60px_rgba(15,34,74,0.08)]">
+<div class="text-center mb-12">
+<h2 class="font-h2 text-h2 text-primary mb-4">Share Your Experience</h2>
+<p class="font-body-md text-on-surface-variant">Your feedback helps us continue providing the highest standard of dental care.</p>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface">Full Name</label>
+<input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all font-body-md" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface">Procedure</label>
+<select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all font-body-md">
+<option>Routine Cleaning</option>
+<option>Cosmetic Dentistry</option>
+<option>Orthodontics</option>
+<option>Dental Implants</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface">Rating</label>
+<div class="flex gap-2 text-secondary-container">
+<span class="material-symbols-outlined cursor-pointer hover:scale-110 transition-transform">star</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-110 transition-transform">star</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-110 transition-transform">star</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-110 transition-transform">star</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-110 transition-transform">star</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface">Your Story</label>
+<textarea class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all font-body-md" placeholder="Describe your experience with our team..." rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary font-button py-4 rounded-lg hover:bg-primary-container transition-colors shadow-lg shadow-primary/10" type="submit">Submit My Review</button>
+</form>
+</div>
+</section>
+</main>
+<footer class="bg-[#0f224a] dark:bg-slate-950 w-full py-20 px-8 border-t border-white/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto">
+<div class="space-y-4">
+<div class="text-xl font-bold text-white font-h1">Dentech Premium</div>
+<p class="text-slate-300 text-sm leading-relaxed">Pioneering a new standard in high-tech, compassionate dental care. Precision technology meets human warmth.</p>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6">Quick Links</h4>
+<div class="flex flex-col space-y-4">
+<a class="text-slate-300 hover:text-cyan-400 transition-colors hover:translate-x-1 transition-transform duration-200 text-sm" href="#">Services</a>
+<a class="text-white font-bold text-sm" href="#">Reviews</a>
+<a class="text-slate-300 hover:text-cyan-400 transition-colors hover:translate-x-1 transition-transform duration-200 text-sm" href="#">Location</a>
+<a class="text-slate-300 hover:text-cyan-400 transition-colors hover:translate-x-1 transition-transform duration-200 text-sm" href="#">About</a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6">Patient Resources</h4>
+<div class="flex flex-col space-y-4">
+<a class="text-slate-300 hover:text-cyan-400 transition-colors hover:translate-x-1 transition-transform duration-200 text-sm" href="#">Emergency Care</a>
+<a class="text-slate-300 hover:text-cyan-400 transition-colors hover:translate-x-1 transition-transform duration-200 text-sm" href="#">Patient Portal</a>
+<a class="text-slate-300 hover:text-cyan-400 transition-colors hover:translate-x-1 transition-transform duration-200 text-sm" href="#">Privacy Policy</a>
+<a class="text-slate-300 hover:text-cyan-400 transition-colors hover:translate-x-1 transition-transform duration-200 text-sm" href="#">Terms of Service</a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6">Connect</h4>
+<p class="text-slate-300 text-sm mb-4">123 Precision Way,<br/>Modern Heights, CT 06010</p>
+<div class="text-cyan-400 font-bold text-sm">(555) 012-3456</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/10 text-center">
+<p class="text-slate-400 text-sm">© 2024 Dentech Premium Dental Care. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

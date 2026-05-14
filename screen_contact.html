@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "outline-variant": "#c5c6d0",
+                    "on-primary-container": "#798ab8",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface": "#f8f9ff",
+                    "on-surface": "#0b1c30",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-secondary-fixed": "#001f23",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "background": "#f8f9ff",
+                    "surface-container": "#e5eeff",
+                    "outline": "#75777f",
+                    "primary-fixed": "#dae2ff",
+                    "primary-fixed-dim": "#b5c6f7",
+                    "on-secondary-container": "#006870",
+                    "on-error": "#ffffff",
+                    "secondary": "#006971",
+                    "on-background": "#0b1c30",
+                    "inverse-surface": "#213145",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container-high": "#dce9ff",
+                    "secondary-fixed-dim": "#00dbec",
+                    "on-primary-fixed": "#051941",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#4d5d89",
+                    "primary": "#000c2b",
+                    "on-tertiary-container": "#888b8d",
+                    "on-secondary-fixed-variant": "#004f55",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "tertiary-container": "#212426",
+                    "secondary-container": "#11edff",
+                    "on-primary-fixed-variant": "#35466f",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#191c1e",
+                    "tertiary-fixed": "#e0e3e5",
+                    "secondary-fixed": "#88f3ff",
+                    "inverse-primary": "#b5c6f7",
+                    "tertiary": "#0b0f10",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#45464e",
+                    "surface-variant": "#d3e4fe",
+                    "primary-container": "#0f224a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-padding": "120px",
+                    "component-gap": "24px",
+                    "grid-margin": "auto",
+                    "base": "8px",
+                    "max-width": "1280px"
+            },
+            "fontFamily": {
+                    "h1": ["Manrope", "sans-serif"],
+                    "label-sm": ["Inter", "sans-serif"],
+                    "button": ["Inter", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "h3": ["Manrope", "sans-serif"],
+                    "body-lg": ["Inter", "sans-serif"],
+                    "h2": ["Manrope", "sans-serif"]
+            },
+            "fontSize": {
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "button": ["16px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .clinical-shadow {
+            box-shadow: 0 10px 40px rgba(15, 34, 74, 0.05);
+        }
+        .form-input-focus {
+            @apply focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all duration-200;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-gray-100 dark:border-slate-800 clinical-shadow">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<span class="text-2xl font-bold text-primary dark:text-white font-h1">Dentech Premium</span>
+<div class="hidden md:flex items-center gap-8 font-manrope font-medium tracking-tight">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Reviews</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Location</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<button class="bg-secondary-container text-primary-container px-6 py-2.5 rounded-lg font-bold hover:scale-105 transition-transform duration-200">Book Now</button>
+</div>
+</div>
+</nav>
+<!-- Main Content: Contact Form -->
+<main class="pt-48 pb-32 max-w-7xl mx-auto px-6 flex flex-col items-center">
+<div class="w-full max-w-2xl text-center mb-12">
+<h1 class="font-h1 text-h1 text-primary-container mb-4">Contact Our Team</h1>
+<p class="font-body-lg text-body-lg text-on-primary-container">Have questions about our premium dental services? Reach out and we'll get back to you shortly.</p>
+</div>
+<div class="w-full max-w-xl bg-white rounded-2xl clinical-shadow border border-surface-container-high p-10 md:p-12">
+<form action="#" class="space-y-8" method="POST">
+<div class="space-y-2">
+<label class="block text-label-sm font-label-sm text-primary-container uppercase tracking-widest" for="full-name">Full Name</label>
+<input class="w-full px-4 py-4 rounded-xl border-2 border-surface-container-high bg-surface-container-low text-on-surface placeholder:text-outline-variant font-body-md form-input-focus" id="full-name" name="full-name" placeholder="John Doe" required="" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-label-sm font-label-sm text-primary-container uppercase tracking-widest" for="email">Email Address</label>
+<input class="w-full px-4 py-4 rounded-xl border-2 border-surface-container-high bg-surface-container-low text-on-surface placeholder:text-outline-variant font-body-md form-input-focus" id="email" name="email" placeholder="john@example.com" required="" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="block text-label-sm font-label-sm text-primary-container uppercase tracking-widest" for="phone">Phone Number</label>
+<input class="w-full px-4 py-4 rounded-xl border-2 border-surface-container-high bg-surface-container-low text-on-surface placeholder:text-outline-variant font-body-md form-input-focus" id="phone" name="phone" placeholder="+1 (555) 000-0000" required="" type="tel"/>
+</div><div class="space-y-2">
+<label class="block text-label-sm font-label-sm text-primary-container uppercase tracking-widest" for="message">Message / Inquiry</label>
+<textarea class="w-full px-4 py-4 rounded-xl border-2 border-surface-container-high bg-surface-container-low text-on-surface placeholder:text-outline-variant font-body-md form-input-focus min-h-[150px] resize-none" id="message" name="message" placeholder="How can we help you?" required=""></textarea>
+</div>
+<div class="pt-4">
+<button class="w-full bg-primary-container text-white py-5 rounded-xl font-button text-button shadow-xl hover:translate-y-[-2px] transition-all duration-200 active:scale-[0.98]" type="submit">
+                        Send Message
+                    </button>
+<p class="mt-6 text-center text-on-primary-container text-sm">
+                        By submitting, you agree to our <a class="text-secondary font-semibold hover:underline" href="#">Privacy Policy</a>.
+                    </p>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-container dark:bg-slate-950 w-full py-20 px-8 border-t border-white/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto font-manrope text-sm">
+<div class="col-span-1">
+<span class="text-xl font-bold text-white mb-6 block">Dentech Premium</span>
+<p class="text-on-primary-container leading-relaxed">Redefining modern dentistry through precision technology and compassionate care.</p>
+</div>
+<div class="space-y-4">
+<h4 class="text-white font-bold mb-6">Patient Resources</h4>
+<a class="block text-on-primary-container hover:text-secondary-container transition-colors hover:translate-x-1 duration-200" href="#">Emergency Care</a>
+<a class="block text-on-primary-container hover:text-secondary-container transition-colors hover:translate-x-1 duration-200" href="#">Patient Portal</a>
+<a class="block text-on-primary-container hover:text-secondary-container transition-colors hover:translate-x-1 duration-200" href="#">FAQs</a>
+</div>
+<div class="space-y-4">
+<h4 class="text-white font-bold mb-6">Legal</h4>
+<a class="block text-on-primary-container hover:text-secondary-container transition-colors hover:translate-x-1 duration-200" href="#">Privacy Policy</a>
+<a class="block text-on-primary-container hover:text-secondary-container transition-colors hover:translate-x-1 duration-200" href="#">Terms of Service</a>
+</div>
+<div class="space-y-4">
+<h4 class="text-white font-bold mb-6">Contact</h4>
+<p class="text-on-primary-container">Mon - Fri: 8:00am - 7:00pm</p>
+<p class="text-on-primary-container">Sat: 9:00am - 3:00pm</p>
+<p class="text-secondary-container font-bold text-lg mt-4">+1 (555) 000-1234</p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 text-center">
+<p class="text-on-primary-container/60 text-xs">© 2024 Dentech Premium Dental Care. All rights reserved.</p>
+</div>
+</footer>
+</body></html>
