@@ -125,7 +125,7 @@ export default function Home() {
                   <div className="w-full md:w-1/2">
                     <div className="relative">
                       <div className="absolute inset-0 bg-secondary-container/20 blur-2xl rounded-full"></div>
-                      <img className="relative rounded-3xl w-full shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]" alt="Asta Smile Poster 2" src="/images/posters/asta%20poster2.png" />
+                      <img className="relative rounded-3xl w-full shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]" alt="Asta Smile Poster 2" src="/images/posters/asta%20%20poster2.png" />
                     </div>
                   </div>
                 </div>

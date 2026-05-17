@@ -66,7 +66,7 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 w-full z-50 transition-all duration-500 bg-surface/90 dark:bg-primary-container/90 backdrop-blur-xl border-b border-outline/10 shadow-[0_10px_40px_rgba(15,34,74,0.03)] py-5">
+    <header className="fixed top-0 w-full z-50 transition-all duration-500 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-white/20 shadow-[0_10px_40px_rgba(15,34,74,0.03)] py-5">
       <div className="flex justify-between items-center px-4 sm:px-8 max-w-7xl mx-auto">
         <a className="flex items-center h-10 w-32 relative" href="/">
           <img
@@ -123,7 +123,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 w-full bg-surface/95 dark:bg-primary-container/95 backdrop-blur-2xl border-b border-outline/10 shadow-xl py-8 px-8 md:hidden flex flex-col gap-6"
+            className="absolute top-full left-0 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl border-b border-white/20 shadow-xl py-8 px-8 md:hidden flex flex-col gap-6"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
               <a className={getMobileLinkClasses('/')} href="/" onClick={() => setIsMobileMenuOpen(false)}>Home</a>
