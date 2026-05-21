@@ -55,13 +55,13 @@
   --spacing-component-gap: 24px;
   --spacing-base: 8px;
 
-  --font-body-md: "Manrope", sans-serif;
-  --font-button: "Manrope", sans-serif;
-  --font-h1: "Manrope", sans-serif;
-  --font-h3: "Manrope", sans-serif;
-  --font-h2: "Manrope", sans-serif;
-  --font-body-lg: "Manrope", sans-serif;
-  --font-label-sm: "Manrope", sans-serif;
+  --font-body-md: "Inter", sans-serif;
+  --font-button: "Inter", sans-serif;
+  --font-h1: "Inter", sans-serif;
+  --font-h3: "Inter", sans-serif;
+  --font-h2: "Inter", sans-serif;
+  --font-body-lg: "Inter", sans-serif;
+  --font-label-sm: "Inter", sans-serif;
 }
 
 @layer base {

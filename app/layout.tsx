@@ -12,12 +12,6 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
-const h1 = Manrope({
-  variable: "--font-h1",
-  subsets: ["latin"],
-  weight: "800",
-});
-
 export const metadata: Metadata = {
   title: "Asta Smile Dental Clinic | Advanced Dental Care",
   description: "Experience A Complete Smile Transformation",
@@ -31,7 +25,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${manrope.variable} ${h1.variable} h-full antialiased`}
+      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
