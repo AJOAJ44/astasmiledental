@@ -1,139 +1,163 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
+import React from 'react';
+import { motion } from 'framer-motion';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import ScrollReveal, { StaggerContainer, StaggerItem } from '../components/ScrollReveal';
+import InkBleed from '../components/InkBleed';
+import TextReveal from '../components/TextReveal';
+import { AnimatedBorder } from '@/components/ui/animated-border';
 
-const contactSchema = z.object({
-  fullName: z.string().min(2, 'Full name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  phone: z.string().min(10, 'Please enter a valid phone number'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
+const expertise = [
+  {
+    icon: 'verified',
+    title: 'Premium Dental Services You Can Trust',
+    desc: 'Equipped with class-leading diagnostics, low-radiation x-rays, and certified biocompatible dental materials.',
+  },
+  {
+    icon: 'stars',
+    title: 'Award-Winning Experts in Dental Care',
+    desc: 'Our board-certified specialists represent top ivy-league research fellows in orthodontics and implants.',
+  },
+  {
+    icon: 'favorite',
+    title: 'Dedicated Experts behind Every Smile',
+    desc: 'Every assistant and doctor is thoroughly trained in dental anxiety therapy to guarantee a stress-free care session.',
+  },
+];
 
 export default function AboutPage() {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
-  });
-
-  const onSubmit = async (data: ContactFormValues) => {
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-
-      if (response.ok) {
-        setIsSubmitted(true);
-        reset();
-      } else {
-        alert('Failed to send message. Please try again.');
-      }
-    } catch (error) {
-      alert('An error occurred. Please try again later.');
-    }
-  };
-
   return (
     <>
       <Header />
-
-      {/* Main Content: Contact Form */}
-      <main className="pt-32 md:pt-48 pb-20 md:pb-32 max-w-7xl mx-auto px-6 flex flex-col items-center">
-        <div className="w-full max-w-2xl text-center mb-12">
-          <h1 className="font-h1 text-4xl sm:text-5xl md:text-h1 text-primary-container mb-4">Contact Our Team</h1>
-          <p className="font-body-lg text-base md:text-body-lg text-on-primary-container">Have questions about our premium dental services? Reach out and we'll get back to you shortly.</p>
-        </div>
-        <div className="w-full max-w-xl bg-white rounded-2xl shadow-[0_10px_40px_rgba(15,34,74,0.05)] border border-surface-container-high p-6 md:p-12">
-          {isSubmitted ? (
-            <div className="text-center py-12">
-              <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="material-symbols-outlined text-secondary text-3xl">check_circle</span>
+      <main className="relative overflow-hidden bg-surface">
+        {/* Hero Section */}
+        <section className="relative min-h-[70vh] flex items-center pt-32 pb-20 overflow-hidden">
+          <motion.div
+            className="absolute inset-0"
+            animate={{
+              background: [
+                'radial-gradient(circle at 20% 20%, rgba(0, 237, 255, 0.12) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(15, 34, 74, 0.08) 0%, transparent 50%)',
+                'radial-gradient(circle at 70% 30%, rgba(0, 237, 255, 0.1) 0%, transparent 50%), radial-gradient(circle at 10% 70%, rgba(15, 34, 74, 0.1) 0%, transparent 50%)',
+                'radial-gradient(circle at 20% 20%, rgba(0, 237, 255, 0.12) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(15, 34, 74, 0.08) 0%, transparent 50%)',
+              ],
+            }}
+            transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <div className="max-w-7xl mx-auto px-[21px] sm:px-8 w-full relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <ScrollReveal variant="fade-up" duration={0.8}>
+                  <motion.span
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-white/50 backdrop-blur-md border text-secondary font-label-sm rounded-full mb-8 shadow-sm font-semibold"
+                    animate={{ borderColor: ['rgba(15,34,74,0.2)', 'rgba(15,34,74,0.6)', 'rgba(15,34,74,0.2)'], boxShadow: ['0 0 8px rgba(15,34,74,0.08)', '0 0 20px rgba(15,34,74,0.2)', '0 0 8px rgba(15,34,74,0.08)'] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                  >
+                    <span className="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                    About Our Practice
+                  </motion.span>
+                </ScrollReveal>
+                <div>
+                  <InkBleed
+                    as="h1"
+                    className="font-h1 font-extrabold text-4xl sm:text-5xl md:text-h1 text-primary leading-[1.05] tracking-tighter"
+                  >
+                    15 Years of Expertise
+                  </InkBleed>
+                  <InkBleed
+                    as="span"
+                    className="font-h1 font-black text-4xl sm:text-5xl md:text-h1 leading-[1.05] tracking-tighter mb-8 block text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#0f224a] to-secondary"
+                    delay={0.3}
+                  >
+                    in Luxury Dental Care
+                  </InkBleed>
+                </div>
+                <div className="overflow-hidden">
+                  <TextReveal
+                    as="p"
+                    className="font-body-lg font-normal text-base md:text-body-lg text-on-surface-variant mb-12 leading-relaxed"
+                    type="words"
+                    stagger={0.06}
+                    duration={0.5}
+                    delay={1.2}
+                  >
+                    Luxe Dental has stood at the crossroads of scientific innovations and personalized hospitality. We believe that your dental checkup shouldn&rsquo;t feel like a clinic chore&mdash;it should feel like a wellness retreat.
+                  </TextReveal>
+                </div>
               </div>
-              <h2 className="font-h2 text-2xl text-primary mb-2">Message Sent Successfully!</h2>
-              <p className="text-on-surface-variant mb-6">Thank you for reaching out. Our team will get back to you shortly.</p>
-              <button 
-                onClick={() => setIsSubmitted(false)}
-                className="text-secondary font-semibold hover:underline"
-              >
-                Send another message
-              </button>
+              <div className="flex justify-center lg:justify-end">
+                <ScrollReveal variant="fade-right" duration={1}>
+                  <div className="relative">
+                    <motion.div
+                      className="absolute -inset-4 bg-secondary-container/20 rounded-full blur-[80px]"
+                      animate={{ scale: [1, 1.1, 1] }}
+                      transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                    />
+                    <img
+                      src="/images/logo/light_theme/light_logo.png"
+                      alt="Luxe Dental Logo"
+                      className="relative w-64 h-auto object-contain"
+                    />
+                  </div>
+                </ScrollReveal>
+              </div>
             </div>
-          ) : (
-            <form className="space-y-8" onSubmit={handleSubmit(onSubmit)}>
-              <div className="space-y-2">
-                <label className="block text-label-sm font-label-sm text-primary-container uppercase tracking-widest" htmlFor="fullName">Full Name</label>
-                <input 
-                  {...register('fullName')}
-                  className={`w-full px-4 py-4 rounded-xl border-2 bg-surface-container-low text-on-surface placeholder:text-outline-variant font-body-md focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all duration-200 ${errors.fullName ? 'border-red-500' : 'border-surface-container-high'}`} 
-                  id="fullName" 
-                  placeholder="John Doe" 
-                  type="text" 
-                  aria-invalid={errors.fullName ? "true" : "false"}
-                />
-                {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName.message}</p>}
-              </div>
-              <div className="space-y-2">
-                <label className="block text-label-sm font-label-sm text-primary-container uppercase tracking-widest" htmlFor="email">Email Address</label>
-                <input 
-                  {...register('email')}
-                  className={`w-full px-4 py-4 rounded-xl border-2 bg-surface-container-low text-on-surface placeholder:text-outline-variant font-body-md focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all duration-200 ${errors.email ? 'border-red-500' : 'border-surface-container-high'}`} 
-                  id="email" 
-                  placeholder="john@example.com" 
-                  type="email" 
-                  aria-invalid={errors.email ? "true" : "false"}
-                />
-                {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
-              </div>
-              <div className="space-y-2">
-                <label className="block text-label-sm font-label-sm text-primary-container uppercase tracking-widest" htmlFor="phone">Phone Number</label>
-                <input 
-                  {...register('phone')}
-                  className={`w-full px-4 py-4 rounded-xl border-2 bg-surface-container-low text-on-surface placeholder:text-outline-variant font-body-md focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all duration-200 ${errors.phone ? 'border-red-500' : 'border-surface-container-high'}`} 
-                  id="phone" 
-                  placeholder="+1 (555) 000-0000" 
-                  type="tel" 
-                  aria-invalid={errors.phone ? "true" : "false"}
-                />
-                {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>}
-              </div>
-              <div className="space-y-2">
-                <label className="block text-label-sm font-label-sm text-primary-container uppercase tracking-widest" htmlFor="message">Message / Inquiry</label>
-                <textarea 
-                  {...register('message')}
-                  className={`w-full px-4 py-4 rounded-xl border-2 bg-surface-container-low text-on-surface placeholder:text-outline-variant font-body-md focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all duration-200 min-h-[150px] resize-none ${errors.message ? 'border-red-500' : 'border-surface-container-high'}`} 
-                  id="message" 
-                  placeholder="How can we help you?"
-                  aria-invalid={errors.message ? "true" : "false"}
-                ></textarea>
-                {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message.message}</p>}
-              </div>
-              <div className="pt-4">
-                <button disabled={isSubmitting} className="w-full bg-primary-container text-white py-5 rounded-xl font-button text-button shadow-xl hover:-translate-y-[2px] transition-all duration-200 active:scale-[0.98] disabled:opacity-70 disabled:hover:translate-y-0 disabled:cursor-not-allowed" type="submit">
-                  {isSubmitting ? 'Sending...' : 'Send Message'}
-                </button>
-                <p className="mt-6 text-center text-on-primary-container text-sm">
-                  By submitting, you agree to our <a className="text-secondary font-semibold hover:underline" href="#">Privacy Policy</a>.
-                </p>
-              </div>
-            </form>
-          )}
-        </div>
-      </main>
+          </div>
+        </section>
 
+        {/* Expertise Cards */}
+        <section className="py-16 md:py-[120px] bg-surface relative overflow-hidden">
+          <motion.div
+            className="absolute inset-0 pointer-events-none"
+            animate={{
+              background: [
+                'radial-gradient(circle at 30% 20%, rgba(15, 34, 74, 0.05) 0%, transparent 60%), radial-gradient(circle at 80% 80%, rgba(0, 237, 255, 0.06) 0%, transparent 60%)',
+                'radial-gradient(circle at 70% 40%, rgba(15, 34, 74, 0.06) 0%, transparent 60%), radial-gradient(circle at 20% 70%, rgba(0, 237, 255, 0.04) 0%, transparent 60%)',
+                'radial-gradient(circle at 40% 80%, rgba(15, 34, 74, 0.05) 0%, transparent 60%), radial-gradient(circle at 90% 30%, rgba(0, 237, 255, 0.06) 0%, transparent 60%)',
+                'radial-gradient(circle at 30% 20%, rgba(15, 34, 74, 0.05) 0%, transparent 60%), radial-gradient(circle at 80% 80%, rgba(0, 237, 255, 0.06) 0%, transparent 60%)',
+              ],
+            }}
+            transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <div className="max-w-7xl mx-auto px-[21px] sm:px-8 relative z-10">
+            <StaggerContainer className="grid grid-cols-1 lg:grid-cols-3 gap-8" staggerDelay={0.12}>
+              {expertise.map((item, i) => (
+                <StaggerItem key={item.title} variant={i === 0 ? 'fade-left' : i === 2 ? 'fade-right' : 'fade-up'}>
+                  <AnimatedBorder borderRadius={48} color="#00edff">
+                    <motion.div
+                      className="bg-gradient-to-br from-primary/[0.06] via-white to-secondary/[0.12] p-8 md:p-12 rounded-[3rem] border border-white/60 shadow-[0_8px_40px_rgba(15,34,74,0.04)] group h-full flex flex-col"
+                      whileHover={{ y: -8, scale: 1.01, boxShadow: '0 25px 50px rgba(15,34,74,0.12), 0 0 0 1px rgba(0,237,255,0.15)' }}
+                      transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+                    >
+                      <motion.div
+                        className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-secondary/[0.06] to-transparent rounded-bl-full pointer-events-none"
+                        animate={{ scale: [1, 1.1, 1] }}
+                        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                      />
+                      <motion.div
+                        className="w-16 h-16 bg-gradient-to-br from-white to-secondary/[0.08] rounded-2xl flex items-center justify-center shadow-lg shadow-secondary/[0.08] mb-8 relative z-10"
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <motion.span
+                          className="material-symbols-outlined text-4xl text-secondary"
+                          animate={{ rotate: [0, 10, 0] }}
+                          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                        >
+                          {item.icon}
+                        </motion.span>
+                      </motion.div>
+                      <InkBleed className="font-h3 text-2xl md:text-h3 text-primary mb-6 relative z-10">{item.title}</InkBleed>
+                      <p className="text-on-surface-variant text-lg leading-relaxed relative z-10 flex-1">{item.desc}</p>
+                    </motion.div>
+                  </AnimatedBorder>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
+        </section>
+      </main>
       <Footer />
     </>
   );

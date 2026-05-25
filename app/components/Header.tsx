@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
+import RotatingText from './RotatingText';
 
 export default function Header() {
   const pathname = usePathname();
@@ -44,9 +45,9 @@ export default function Header() {
   const getLinkClasses = (path: string) => {
     const isActive = pathname === path;
     if (isActive) {
-      return "text-primary dark:text-white font-black relative group text-lg tracking-wide";
+      return "text-primary dark:text-white font-black relative group text-xl tracking-wide font-[var(--font-inter)]";
     }
-    return "text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white transition-colors font-extrabold tracking-wide group relative text-lg";
+    return "text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white transition-colors font-extrabold tracking-wide group relative text-xl font-[var(--font-inter)]";
   };
 
   const getUnderlineClasses = (path: string) => {
@@ -60,14 +61,14 @@ export default function Header() {
   const getMobileLinkClasses = (path: string) => {
     const isActive = pathname === path;
     if (isActive) {
-      return "block text-primary dark:text-white font-black text-2xl py-2";
+      return "block text-primary dark:text-white font-black text-xl py-1.5 font-[var(--font-inter)]";
     }
-    return "block text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white transition-colors font-extrabold text-2xl py-2";
+    return "block text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white transition-colors font-extrabold text-xl py-1.5 font-[var(--font-inter)]";
   };
 
   return (
     <header className="fixed top-0 w-full z-50 transition-all duration-500 bg-surface/90 dark:bg-primary-container/90 backdrop-blur-xl border-b border-outline/10 shadow-[0_10px_40px_rgba(15,34,74,0.03)] py-5">
-      <div className="flex justify-between items-center px-4 sm:px-8 max-w-7xl mx-auto">
+      <div className="flex justify-between items-center px-[21px] sm:px-8 max-w-7xl mx-auto">
         <a className="flex items-center h-10 w-32 relative" href="/">
           <img
             src="/images/logo/dark_theme/dark logo.png"
@@ -80,7 +81,7 @@ export default function Header() {
             className={`h-full w-auto object-contain absolute left-0 transition-opacity duration-1000 ease-in-out ${logoType === 'arabic' ? 'opacity-100' : 'opacity-0'}`}
           />
         </a>
-        <nav className="hidden md:flex items-center gap-10" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-10" aria-label="Main Navigation">
           <a className={getLinkClasses('/')} href="/">
             Home
             <span className={getUnderlineClasses('/')}></span>
@@ -101,12 +102,12 @@ export default function Header() {
             About
             <span className={getUnderlineClasses('/about')}></span>
           </a>
-          <button className="bg-primary text-white dark:bg-[#11edff] dark:text-[#0f224a] px-8 py-3 rounded-full font-button hover:shadow-[0_0_20px_rgba(17,237,255,0.4)] transition-all duration-300 active:scale-95 text-lg">
-            Book Now
-          </button>
+          <a href="/booking" className="bg-primary text-white dark:bg-[#11edff] px-8 py-3 rounded-full font-[var(--font-inter)] hover:shadow-[0_0_20px_rgba(17,237,255,0.4)] transition-all duration-300 active:scale-95 text-xl font-semibold inline-block">
+            <RotatingText text="Book Now" />
+          </a>
         </nav>
         <button 
-          className="md:hidden text-primary dark:text-white z-50 relative p-2"
+          className="lg:hidden text-primary dark:text-white z-50 relative p-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-expanded={isMobileMenuOpen}
           aria-label="Toggle mobile menu"
@@ -123,17 +124,17 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 w-full bg-surface/95 dark:bg-primary-container/95 backdrop-blur-2xl border-b border-outline/10 shadow-xl py-8 px-8 md:hidden flex flex-col gap-6"
+            className="absolute top-full left-0 w-full bg-surface/95 dark:bg-primary-container/95 backdrop-blur-2xl border-b border-outline/10 shadow-xl py-4 px-6 lg:hidden flex flex-col gap-4"
           >
-            <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
               <a className={getMobileLinkClasses('/')} href="/" onClick={() => setIsMobileMenuOpen(false)}>Home</a>
               <a className={getMobileLinkClasses('/services')} href="/services" onClick={() => setIsMobileMenuOpen(false)}>Services</a>
               <a className={getMobileLinkClasses('/reviews')} href="/reviews" onClick={() => setIsMobileMenuOpen(false)}>Reviews</a>
               <a className={getMobileLinkClasses('/location')} href="/location" onClick={() => setIsMobileMenuOpen(false)}>Location</a>
               <a className={getMobileLinkClasses('/about')} href="/about" onClick={() => setIsMobileMenuOpen(false)}>About</a>
-              <button className="w-full mt-6 bg-primary text-white dark:bg-[#11edff] dark:text-[#0f224a] px-8 py-4 rounded-full font-bold hover:shadow-[0_0_20px_rgba(17,237,255,0.4)] transition-all duration-300 active:scale-95 text-xl">
-                Book Now
-              </button>
+              <a href="/booking" onClick={() => setIsMobileMenuOpen(false)} className="w-full mt-3 bg-primary text-white dark:bg-[#11edff] px-6 py-3 rounded-full font-[var(--font-inter)] hover:shadow-[0_0_20px_rgba(17,237,255,0.4)] transition-all duration-300 active:scale-95 text-lg font-bold inline-block text-center">
+                <RotatingText text="Book Now" />
+              </a>
             </nav>
           </motion.div>
         )}

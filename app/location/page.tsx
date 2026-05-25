@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import InkBleed from '../components/InkBleed';
 
 const locationContactSchema = z.object({
   fullName: z.string().min(2, 'Full name must be at least 2 characters'),
@@ -57,7 +59,7 @@ export default function LocationPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-component-gap items-center">
             <div>
               <span className="text-secondary font-label-sm uppercase tracking-widest mb-4 block">Visit Us</span>
-              <h1 className="font-h1 text-4xl sm:text-5xl md:text-h1 text-primary mb-6">Expert Care, Right in the Heart of the City.</h1>
+              <InkBleed as="h1" className="font-h1 text-4xl sm:text-5xl md:text-h1 text-primary mb-6">Expert Care, Right in the Heart of the City.</InkBleed>
               <p className="text-base md:text-body-lg text-on-surface-variant max-w-xl mb-8">Whether you're coming in for a routine check-up or a specialized procedure, our modern clinic provides a sanctuary for your oral health.</p>
             </div>
             <div className="relative rounded-2xl overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,12,43,0.1)]">
@@ -73,12 +75,16 @@ export default function LocationPage() {
             <div className="md:col-span-4 bg-white p-10 rounded-2xl border border-gray-100 shadow-[0_4px_30px_rgba(15,34,74,0.04)]">
               <div className="flex items-center gap-3 mb-8">
                 <span className="material-symbols-outlined text-secondary text-3xl">schedule</span>
-                <h3 className="font-h3 text-2xl md:text-h3 text-primary">Practice Hours</h3>
+                <InkBleed as="h3" className="font-h3 text-2xl md:text-h3 text-primary whitespace-nowrap">Practice Hours</InkBleed>
               </div>
               <ul className="space-y-6">
                 <li className="flex justify-between items-center pb-4 border-b border-gray-50">
                   <span className="font-medium text-on-surface-variant">Everyday</span>
                   <span className="text-primary font-semibold">Open — Closes 9 PM</span>
+                </li>
+                <li className="flex justify-between items-center pb-4 border-b border-gray-50">
+                  <span className="font-medium text-on-surface-variant">Friday</span>
+                  <span className="text-red-500 font-semibold">Closed</span>
                 </li>
               </ul>
             </div>
@@ -105,7 +111,11 @@ export default function LocationPage() {
             <div className="md:col-span-7 bg-white p-10 rounded-2xl border border-gray-100 shadow-[0_4px_30px_rgba(15,34,74,0.04)] grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="material-symbols-outlined text-secondary">call</span>
+                  <motion.span
+                    className="material-symbols-outlined text-secondary"
+                    animate={{ rotate: [0, -10, 10, -10, 10, 0] }}
+                    transition={{ duration: 0.6, repeat: Infinity, ease: 'easeInOut' }}
+                  >call</motion.span>
                   <h4 className="font-semibold text-primary">Phone</h4>
                 </div>
                 <p className="text-body-md text-on-surface-variant mb-1">Reception Desk</p>
@@ -113,7 +123,11 @@ export default function LocationPage() {
               </div>
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="material-symbols-outlined text-secondary">mail</span>
+                  <motion.span
+                    className="material-symbols-outlined text-secondary"
+                    animate={{ x: [0, 8, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+                  >mail</motion.span>
                   <h4 className="font-semibold text-primary">Email</h4>
                 </div>
                 <p className="text-body-md text-on-surface-variant mb-1">Inquiries &amp; Records</p>
@@ -126,7 +140,7 @@ export default function LocationPage() {
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <span className="material-symbols-outlined text-primary text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>emergency_home</span>
-                  <h3 className="font-h3 text-2xl md:text-h3 text-primary">Emergency Care</h3>
+                  <InkBleed as="h3" className="font-h3 text-2xl md:text-h3 text-primary">Emergency Care</InkBleed>
                 </div>
                 <p className="text-primary font-medium mb-6 opacity-80">Experiencing severe dental pain or trauma? We offer priority scheduling for emergency cases during and after hours.</p>
               </div>
@@ -144,7 +158,7 @@ export default function LocationPage() {
         {/* Form Section */}
         <section className="bg-surface-container-low py-16 md:py-[120px] px-8">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <h2 className="font-h2 text-3xl sm:text-4xl md:text-h2 text-primary mb-4">Send us a Message</h2>
+            <InkBleed as="h2" className="font-h2 text-3xl sm:text-4xl md:text-h2 text-primary mb-4">Send us a Message</InkBleed>
             <p className="text-base md:text-body-lg text-on-surface-variant">Have a question? Fill out the form below and our patient coordination team will reach out within 2 hours.</p>
           </div>
           <div className="max-w-4xl mx-auto bg-white p-12 rounded-3xl shadow-sm border border-gray-100">

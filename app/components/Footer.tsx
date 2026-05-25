@@ -21,7 +21,7 @@ export default function Footer() {
 
   return (
     <footer className="w-full pt-28 pb-12 px-8 bg-primary dark:bg-slate-950 text-white">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-16 max-w-7xl mx-auto reveal">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 max-w-7xl mx-auto">
         <div className="col-span-1 md:col-span-1">
           <div className="mb-8 h-10 flex items-center relative w-32">
             <img 
@@ -35,9 +35,17 @@ export default function Footer() {
               className={`h-10 w-auto object-contain absolute left-0 transition-opacity duration-1000 ease-in-out ${logoType === 'arabic' ? 'opacity-100' : 'opacity-0'}`}
             />
           </div>
-          <p className="text-slate-400 font-body-md mb-10 leading-relaxed max-w-xs">
-            Redefining the dental experience through cutting-edge technology and compassionate care.
-          </p>
+          <div className="space-y-4 mb-10">
+            <button
+              onClick={() => window.open("https://maps.google.com/?q=Al+Barsha+Dubai", "_blank")}
+              className="flex items-start gap-3 text-slate-400 hover:text-secondary-container transition-all text-left w-full group"
+            >
+              <span className="material-symbols-outlined mt-0.5 shrink-0 text-secondary-container">location_on</span>
+              <span className="font-body-md leading-relaxed group-hover:translate-x-1 transition-transform">
+                Barsha Horizon - Office 408 - Street 11 - Al Barsha First - Al Barsha - Dubai
+              </span>
+            </button>
+          </div>
           <div className="flex gap-5">
             <a className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-secondary-container hover:text-primary hover:border-transparent transition-all duration-300" href="#">
               <span className="material-symbols-outlined">public</span>
@@ -74,13 +82,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto mt-28 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
-        <p className="text-slate-500 text-sm">© 2024 Asta Smile Dental Clinic. All rights reserved.</p>
-        <div className="flex items-center gap-3 text-secondary-container max-w-sm text-right">
-          <span className="material-symbols-outlined shrink-0">location_on</span>
-          <span className="text-sm font-semibold uppercase tracking-widest leading-relaxed">Barsha Horizon - Office 408 - Street 11 - Al Barsha First - Al Barsha - Dubai</span>
-        </div>
-      </div>
+
     </footer>
   );
 }
