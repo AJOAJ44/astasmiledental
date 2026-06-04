@@ -63,7 +63,7 @@ export default function Home() {
               <div className="overflow-hidden lg:mb-[10px]">
                 <TextReveal
                   as="p"
-                  className="font-body-lg font-normal text-base md:text-body-lg text-on-surface-variant mb-12 max-w-xl leading-relaxed"
+                  className="font-body-lg font-medium text-base md:text-body-lg text-on-surface-variant mb-12 max-w-xl leading-relaxed"
                   type="words"
                   stagger={0.06}
                   duration={0.5}
@@ -111,7 +111,8 @@ export default function Home() {
                 <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl group mt-[10px] mx-auto max-w-md lg:max-w-lg">
                   <Parallax speed={0.3}>
                     <picture>
-                      <source media="(min-width: 1280px)" srcSet="/images/Dp/bigscreen.jpeg" />
+                      <source media="(min-width: 1536px)" srcSet="/images/Dp/bigscreen.jpeg" />
+                      <source media="(min-width: 768px)" srcSet="/images/Dp/laptop.jpg" />
                       <motion.img
                         className="w-full aspect-[1/1] sm:aspect-[3/4] lg:aspect-[4/5] object-cover max-h-[60vh] sm:max-h-[70vh]"
                         alt="Asta Smile Clinic"
@@ -130,7 +131,7 @@ export default function Home() {
                     <div className="flex items-center gap-5">
                       <div>
                         <p className="text-primary font-black text-xl">Dr. ALAEDDIN SAMIR</p>
-                        <p className="text-white font-medium text-xs whitespace-nowrap">Consultant Prosthodontist &amp; Cosmetic Smile Design Specialist</p>
+                        <p className="text-primary font-medium text-xs whitespace-nowrap">Consultant Prosthodontist &amp; Cosmetic Smile Design Specialist</p>
                       </div>
                     </div>
                   </motion.div>
@@ -377,10 +378,10 @@ export default function Home() {
                     </div>
                     <div className="order-1 lg:order-2 w-full lg:w-1/2">
                       <InkBleed className="font-h3 text-2xl md:text-h3 text-primary mb-6 iconic-accent inline-block">
-                        Elite Specialists
+                        Preventive Care
                       </InkBleed>
                       <p className="text-on-surface-variant text-lg leading-relaxed mt-6">
-                                                Our team consists of top-tier practitioners with over <Counter to={50} suffix="+" duration={2} className="font-bold text-secondary" /> years of combined experience in cosmetic and restorative dentistry.
+                        Routine cleanings, check-ups, and education to keep your teeth healthy for a lifetime.
                       </p>
                     </div>
                   </motion.div>
@@ -552,7 +553,7 @@ export default function Home() {
 
       {/* Booking Widget (Fixed) */}
       <motion.div
-        className="fixed bottom-10 right-28 z-50"
+        className="fixed bottom-10 right-28 z-50 hidden lg:flex"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1.8, type: 'spring', stiffness: 200, damping: 15 }}

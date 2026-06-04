@@ -45,9 +45,9 @@ export default function Header() {
   const getLinkClasses = (path: string) => {
     const isActive = pathname === path;
     if (isActive) {
-      return "text-primary dark:text-white font-black relative group text-xl tracking-wide font-[var(--font-inter)]";
+      return "text-primary dark:text-white font-bold relative group text-xl tracking-wide font-[var(--font-inter)]";
     }
-    return "text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white transition-colors font-extrabold tracking-wide group relative text-xl font-[var(--font-inter)]";
+    return "text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white transition-colors font-semibold tracking-wide group relative text-xl font-[var(--font-inter)]";
   };
 
   const getUnderlineClasses = (path: string) => {
@@ -61,9 +61,9 @@ export default function Header() {
   const getMobileLinkClasses = (path: string) => {
     const isActive = pathname === path;
     if (isActive) {
-      return "block text-primary dark:text-white font-black text-xl py-1.5 font-[var(--font-inter)]";
+      return "block text-primary dark:text-white font-bold text-xl py-1.5 font-[var(--font-inter)]";
     }
-    return "block text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white transition-colors font-extrabold text-xl py-1.5 font-[var(--font-inter)]";
+    return "block text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-white transition-colors font-semibold text-xl py-1.5 font-[var(--font-inter)]";
   };
 
   return (

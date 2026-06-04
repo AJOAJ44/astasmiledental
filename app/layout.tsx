@@ -59,6 +59,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-surface text-on-surface font-body-md overflow-x-hidden" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: `document.querySelectorAll('[bis_skin_checked]').forEach(function(e){e.removeAttribute("bis_skin_checked")})` }} />
         <SmoothScroll>
           <div className="flex-grow">{children}</div>
         </SmoothScroll>

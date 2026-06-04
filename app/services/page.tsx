@@ -91,7 +91,7 @@ export default function ServicesPage() {
                   <h3 className="font-h3 text-xl md:text-2xl text-primary mb-3">{service.title}</h3>
                   <p className="text-on-surface-variant text-sm md:text-base leading-relaxed flex-grow">{service.desc}</p>
                   <a
-                    href="#"
+                    href="/booking"
                     className="mt-6 inline-flex items-center gap-2 text-secondary font-semibold text-sm group/link"
                   >
                     Book Appointment
@@ -155,11 +155,11 @@ export default function ServicesPage() {
             Experience the perfect blend of clinical excellence and premium comfort.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-secondary-container text-primary font-button px-10 py-5 rounded-xl shadow-xl hover:-translate-y-1 transition-transform font-semibold">
+            <button onClick={() => window.location.href = '/booking'} className="bg-secondary-container text-primary font-button px-10 py-5 rounded-xl shadow-xl hover:-translate-y-1 transition-transform font-semibold">
               Schedule Consultation
             </button>
-            <button className="bg-primary text-white font-button px-10 py-5 rounded-xl hover:bg-primary/90 transition-colors font-semibold">
-              View Pricing Guide
+            <button onClick={() => window.location.href = '/location'} className="bg-primary text-white font-button px-10 py-5 rounded-xl hover:bg-primary/90 transition-colors font-semibold">
+              View Location
             </button>
           </div>
         </section>

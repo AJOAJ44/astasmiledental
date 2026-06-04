@@ -63,16 +63,16 @@ export default function LocationPage() {
               <p className="text-base md:text-body-lg text-on-surface-variant max-w-xl mb-8">Whether you're coming in for a routine check-up or a specialized procedure, our modern clinic provides a sanctuary for your oral health.</p>
             </div>
             <div className="relative rounded-2xl overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,12,43,0.1)]">
-              <img alt="Asta Smile Clinic Exterior" className="w-full h-[400px] object-cover" data-alt="A luxurious dental clinic exterior featuring floor-to-ceiling glass windows and minimalist architectural lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvSaySLBsn91OeSzCtBTAHNVsBZWLJ40rCj6BGX3RO5ArWpXfxYu3I6dP0zHYwP3dFMaMhvNKJwYGv8zb9KiFzAugEWjfFamOm1v9w9boGzcTDY7MFrphDtZzv1yD_eTi6WIKiaCQZhU21v-QNbjrmS-SjkkfETbVXqOmQHM9bXevpnQX2bY3JOmsweWlGoVUIxP7Bn8ssNvPciSzQHQVrg-urKlTiA14E9TWfvRpeWIrqDyHGrnym409iX25BygDyZZG5IgHUAnU" />
+              <img alt="Asta Smile Clinic Exterior" className="w-full h-[460px] object-cover" data-alt="A luxurious dental clinic exterior featuring floor-to-ceiling glass windows and minimalist architectural lines." src="/images/clinic/roadview.png" />
             </div>
           </div>
         </section>
 
         {/* Location & Details Bento Grid */}
         <section className="pb-16 md:pb-[120px] px-8 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Practice Hours */}
-            <div className="md:col-span-4 bg-white p-10 rounded-2xl border border-gray-100 shadow-[0_4px_30px_rgba(15,34,74,0.04)]">
+            <div className="lg:col-span-4 bg-white p-10 rounded-2xl border border-gray-100 shadow-[0_4px_30px_rgba(15,34,74,0.04)]">
               <div className="flex items-center gap-3 mb-8">
                 <span className="material-symbols-outlined text-secondary text-3xl">schedule</span>
                 <InkBleed as="h3" className="font-h3 text-2xl md:text-h3 text-primary whitespace-nowrap">Practice Hours</InkBleed>
@@ -90,15 +90,17 @@ export default function LocationPage() {
             </div>
 
             {/* Map Placeholder */}
-            <div className="md:col-span-8 relative rounded-2xl overflow-hidden shadow-xl border border-gray-100 min-h-[500px]">
+            <div className="lg:col-span-8 relative rounded-2xl overflow-hidden shadow-xl border border-gray-100 min-h-[500px]">
               <div className="absolute inset-0 bg-slate-200">
-                <img alt="Clinic Location Map" className="w-full h-full object-cover grayscale opacity-80" data-alt="A highly detailed 3D architectural map rendering of a modern urban business district." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4XM9mEYyTs4yntFVECfdz6vJrHcIfOB2dyFy-ikokY4enGtmIfPG-fZFA92KoQ2LIV4eYMSVIFT_mlS8ExojOpLbjzp8kGrtLHed-OFtd1xqa3yV9yP4Wmx8MH09A3C3pXC1B_t9z9ALKQtDchwY7WKciA_4CSbaKGFw8W24AtnDK6E9zAmxg6_9Z2oED2Sv7a4HNXTQy15xpHUAXFqmdNz6iJbFfw4qyTGUd421xSFcohDE2ekImPttUrhzPg_MIyXMhIBffyog" />
+                <video autoPlay muted loop playsInline className="w-full h-full object-cover">
+                  <source src="/video/location.mp4" type="video/mp4" />
+                </video>
                 <div className="absolute inset-0 bg-primary/10 mix-blend-multiply"></div>
               </div>
-              <div className="absolute bottom-8 left-8 right-8 glass-panel p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+              <div className="absolute bottom-0 left-8 right-8 glass-panel p-6 rounded-xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                 <div>
                   <p className="font-label-sm text-secondary uppercase mb-1">Our Address</p>
-                  <p className="font-h3 text-xl md:text-2xl text-primary">Barsha Horizon - Office 408<br/>Street 11 - Al Barsha First<br/>Al Barsha - Dubai<br/>4653+JM Dubai</p>
+                  <p className="font-h3 text-base md:text-lg text-primary">Barsha Horizon - Office 408<br/>Street 11 - Al Barsha First<br/>Al Barsha - Dubai<br/>4653+JM Dubai</p>
                 </div>
                 <button className="bg-primary text-white font-button px-8 py-4 rounded-lg flex items-center gap-2 hover:bg-primary/90 transition-all">
                   <span className="material-symbols-outlined">directions</span>
@@ -108,7 +110,7 @@ export default function LocationPage() {
             </div>
 
             {/* Contact Details */}
-            <div className="md:col-span-7 bg-white p-10 rounded-2xl border border-gray-100 shadow-[0_4px_30px_rgba(15,34,74,0.04)] grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div className="lg:col-span-7 bg-white p-10 rounded-2xl border border-gray-100 shadow-[0_4px_30px_rgba(15,34,74,0.04)] grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <motion.span
@@ -136,7 +138,7 @@ export default function LocationPage() {
             </div>
 
             {/* Emergency Contact Box */}
-            <div className="md:col-span-5 bg-secondary-container p-10 rounded-2xl border-2 border-primary shadow-[0_20px_50px_rgba(17,237,255,0.2)] flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-secondary-container p-10 rounded-2xl border-2 border-primary shadow-[0_20px_50px_rgba(17,237,255,0.2)] flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <span className="material-symbols-outlined text-primary text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>emergency_home</span>
