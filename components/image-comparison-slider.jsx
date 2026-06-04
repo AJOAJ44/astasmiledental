@@ -58,6 +58,8 @@ export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before',
         };
     }, [handleMouseUp]);
 
+    const toExt = (src, ext) => src.replace(/\.\w+$/, `.${ext}`);
+
     return (
         <div
             ref={containerRef}
@@ -72,21 +74,29 @@ export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before',
                 className="absolute top-0 left-0 h-full w-full overflow-hidden"
                 style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
             >
-                <img
-                    src={afterImage}
-                    alt={altAfter}
-                    className="h-full w-full object-cover object-left"
-                    draggable="false"
-                />
+                <picture>
+                    <source srcSet={toExt(afterImage, 'avif')} type="image/avif" />
+                    <source srcSet={toExt(afterImage, 'webp')} type="image/webp" />
+                    <img
+                        src={afterImage}
+                        alt={altAfter}
+                        className="h-full w-full object-cover object-left"
+                        draggable="false"
+                    />
+                </picture>
             </div>
 
             {/* Before Image (Bottom Layer) */}
-            <img
-                src={beforeImage}
-                alt={altBefore}
-                className="block h-full w-full object-cover object-left"
-                draggable="false"
-            />
+            <picture>
+                <source srcSet={toExt(beforeImage, 'avif')} type="image/avif" />
+                <source srcSet={toExt(beforeImage, 'webp')} type="image/webp" />
+                <img
+                    src={beforeImage}
+                    alt={altBefore}
+                    className="block h-full w-full object-cover object-left"
+                    draggable="false"
+                />
+            </picture>
 
             {/* Slider Handle */}
             <div

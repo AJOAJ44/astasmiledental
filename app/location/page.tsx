@@ -63,7 +63,11 @@ export default function LocationPage() {
               <p className="text-base md:text-body-lg text-on-surface-variant max-w-xl mb-8">Whether you're coming in for a routine check-up or a specialized procedure, our modern clinic provides a sanctuary for your oral health.</p>
             </div>
             <div className="relative rounded-2xl overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,12,43,0.1)]">
-              <img alt="Asta Smile Clinic Exterior" className="w-full h-[460px] object-cover" data-alt="A luxurious dental clinic exterior featuring floor-to-ceiling glass windows and minimalist architectural lines." src="/images/clinic/roadview.png" />
+              <picture>
+                <source srcSet="/images/clinic/roadview.avif" type="image/avif" />
+                <source srcSet="/images/clinic/roadview.webp" type="image/webp" />
+                <img alt="Asta Smile Clinic Exterior" className="w-full h-[460px] object-cover" data-alt="A luxurious dental clinic exterior featuring floor-to-ceiling glass windows and minimalist architectural lines." src="/images/clinic/roadview.png" loading="lazy" decoding="async" />
+              </picture>
             </div>
           </div>
         </section>
@@ -92,7 +96,7 @@ export default function LocationPage() {
             {/* Map Placeholder */}
             <div className="lg:col-span-8 relative rounded-2xl overflow-hidden shadow-xl border border-gray-100 min-h-[500px]">
               <div className="absolute inset-0 bg-slate-200">
-                <video autoPlay muted loop playsInline className="w-full h-full object-cover">
+                <video autoPlay muted loop playsInline preload="none" poster="/images/clinic/roadview.webp" className="w-full h-full object-cover">
                   <source src="/video/location.mp4" type="video/mp4" />
                 </video>
                 <div className="absolute inset-0 bg-primary/10 mix-blend-multiply"></div>

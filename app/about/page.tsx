@@ -94,11 +94,16 @@ export default function AboutPage() {
                       animate={{ scale: [1, 1.1, 1] }}
                       transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                     />
-                    <img
-                      src="/images/logo/light_theme/light_logo.png"
-                      alt="Luxe Dental Logo"
-                      className="relative w-64 h-auto object-contain"
-                    />
+                    <picture>
+                      <source srcSet="/images/logo/light_theme/light_logo.avif" type="image/avif" />
+                      <source srcSet="/images/logo/light_theme/light_logo.webp" type="image/webp" />
+                      <img
+                        src="/images/logo/light_theme/light_logo.png"
+                        alt="Luxe Dental Logo"
+                        className="relative w-64 h-auto object-contain"
+                        loading="lazy"
+                      />
+                    </picture>
                   </div>
                 </ScrollReveal>
               </div>

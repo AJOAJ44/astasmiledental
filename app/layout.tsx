@@ -54,12 +54,21 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <link rel="preload" as="image" href="/images/Dp/laptop.jpg" />
         <link
           rel="preload"
           as="image"
-          href="/images/Dp/bigscreen.jpeg"
+          href="/images/Dp/laptop.webp"
+          type="image/webp"
+          media="(max-width: 1535px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/Dp/bigscreen.webp"
+          type="image/webp"
           media="(min-width: 1536px)"
+          fetchPriority="high"
         />
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"

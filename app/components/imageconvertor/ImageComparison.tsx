@@ -38,6 +38,8 @@ export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before',
         };
     }, [handleMouseUp]);
 
+    const toExt = (src: string, ext: string) => src.replace(/\.\w+$/, `.${ext}`);
+
     return (
         <div
             ref={containerRef}
@@ -47,12 +49,16 @@ export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before',
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
         >
-            <img
-                src={beforeImage}
-                alt={altBefore}
-                className="block h-full w-full object-cover"
-                draggable="false"
-            />
+            <picture>
+                <source srcSet={toExt(beforeImage, 'avif')} type="image/avif" />
+                <source srcSet={toExt(beforeImage, 'webp')} type="image/webp" />
+                <img
+                    src={beforeImage}
+                    alt={altBefore}
+                    className="block h-full w-full object-cover"
+                    draggable="false"
+                />
+            </picture>
 
             <div
                 className="absolute top-0 left-0 h-full w-full overflow-hidden"
@@ -61,12 +67,16 @@ export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before',
                 <span className="absolute top-4 left-4 bg-black/50 text-white text-sm sm:text-base md:text-lg px-3 py-1 rounded-full">
                     {altAfter}
                 </span>
-                <img
-                    src={afterImage}
-                    alt={altAfter}
-                    className="h-full w-full object-cover"
-                    draggable="false"
-                />
+                <picture>
+                    <source srcSet={toExt(afterImage, 'avif')} type="image/avif" />
+                    <source srcSet={toExt(afterImage, 'webp')} type="image/webp" />
+                    <img
+                        src={afterImage}
+                        alt={altAfter}
+                        className="h-full w-full object-cover"
+                        draggable="false"
+                    />
+                </picture>
             </div>
 
             <div
@@ -76,12 +86,16 @@ export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before',
                 <span className="absolute top-4 right-4 bg-black/50 text-white text-sm sm:text-base md:text-lg px-3 py-1 rounded-full">
                     {altBefore}
                 </span>
-                <img
-                    src={beforeImage}
-                    alt={altBefore}
-                    className="h-full w-full object-cover"
-                    draggable="false"
-                />
+                <picture>
+                    <source srcSet={toExt(beforeImage, 'avif')} type="image/avif" />
+                    <source srcSet={toExt(beforeImage, 'webp')} type="image/webp" />
+                    <img
+                        src={beforeImage}
+                        alt={altBefore}
+                        className="h-full w-full object-cover"
+                        draggable="false"
+                    />
+                </picture>
             </div>
 
             <div

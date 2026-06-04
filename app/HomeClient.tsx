@@ -111,8 +111,14 @@ export default function Home() {
                 <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl group mt-[10px] mx-auto max-w-md lg:max-w-lg">
                   <Parallax speed={0.3}>
                     <picture>
+                      <source media="(min-width: 1536px)" srcSet="/images/Dp/bigscreen.avif" type="image/avif" />
+                      <source media="(min-width: 1536px)" srcSet="/images/Dp/bigscreen.webp" type="image/webp" />
                       <source media="(min-width: 1536px)" srcSet="/images/Dp/bigscreen.jpeg" />
+                      <source media="(min-width: 768px)" srcSet="/images/Dp/laptop.avif" type="image/avif" />
+                      <source media="(min-width: 768px)" srcSet="/images/Dp/laptop.webp" type="image/webp" />
                       <source media="(min-width: 768px)" srcSet="/images/Dp/laptop.jpg" />
+                      <source srcSet="/images/Dp/laptop.avif" type="image/avif" />
+                      <source srcSet="/images/Dp/laptop.webp" type="image/webp" />
                       <motion.img
                         className="w-full aspect-[1/1] sm:aspect-[3/4] lg:aspect-[4/5] object-cover max-h-[60vh] sm:max-h-[70vh]"
                         alt="Asta Smile Clinic"
@@ -264,13 +270,19 @@ export default function Home() {
                             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                           />
                           <Parallax speed={0.2}>
-                            <motion.img
-                              className="relative rounded-3xl w-full shadow-2xl"
-                              whileHover={{ scale: 1.03 }}
-                              transition={{ duration: 0.5 }}
-                              alt="Asta Smile Poster 2"
-                        src="/images/posters/astaposter1.png"
-                            />
+                            <picture>
+                              <source srcSet="/images/posters/astaposter1.avif" type="image/avif" />
+                              <source srcSet="/images/posters/astaposter1.webp" type="image/webp" />
+                              <motion.img
+                                className="relative rounded-3xl w-full shadow-2xl"
+                                whileHover={{ scale: 1.03 }}
+                                transition={{ duration: 0.5 }}
+                                alt="Asta Smile Poster 2"
+                          src="/images/posters/astaposter1.png"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </picture>
                           </Parallax>
                         </div>
                       </div>
@@ -373,11 +385,17 @@ export default function Home() {
                     <div className="order-2 lg:order-1 w-full lg:w-1/2 relative z-10">
                       <div className="relative overflow-hidden rounded-[2rem] shadow-xl">
                         <Parallax speed={0.25}>
-                          <motion.img
-                            className="w-full scale-110"
-                            alt="Asta Smile Poster 3"
-                            src="/images/posters/asta%20%20poster2.png"
-                          />
+                          <picture>
+                            <source srcSet="/images/posters/asta%20%20poster2.avif" type="image/avif" />
+                            <source srcSet="/images/posters/asta%20%20poster2.webp" type="image/webp" />
+                            <motion.img
+                              className="w-full scale-110"
+                              alt="Asta Smile Poster 3"
+                              src="/images/posters/asta%20%20poster2.png"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </picture>
                         </Parallax>
                       </div>
                     </div>

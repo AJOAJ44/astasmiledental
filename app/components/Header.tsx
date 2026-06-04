@@ -70,16 +70,24 @@ export default function Header() {
     <header className="fixed top-0 w-full z-50 transition-all duration-500 bg-surface/90 dark:bg-primary-container/90 backdrop-blur-xl border-b border-outline/10 shadow-[0_10px_40px_rgba(15,34,74,0.03)] py-5">
       <div className="flex justify-between items-center px-[21px] sm:px-8 max-w-7xl mx-auto">
         <a className="flex items-center h-10 w-32 relative" href="/">
-          <img
-            src="/images/logo/dark_theme/dark logo.png"
-            alt="Asta Smile Logo"
-            className={`h-full w-auto object-contain absolute left-0 transition-opacity duration-1000 ease-in-out ${logoType === 'english' ? 'opacity-100' : 'opacity-0'}`}
-          />
-          <img
-            src="/images/logo/dark_theme/dark arabic logo.png"
-            alt="Asta Smile Logo Arabic"
-            className={`h-full w-auto object-contain absolute left-0 transition-opacity duration-1000 ease-in-out ${logoType === 'arabic' ? 'opacity-100' : 'opacity-0'}`}
-          />
+          <picture className={`h-full w-auto object-contain absolute left-0 transition-opacity duration-1000 ease-in-out ${logoType === 'english' ? 'opacity-100' : 'opacity-0'}`}>
+            <source srcSet="/images/logo/dark_theme/dark logo.avif" type="image/avif" />
+            <source srcSet="/images/logo/dark_theme/dark logo.webp" type="image/webp" />
+            <img
+              src="/images/logo/dark_theme/dark logo.png"
+              alt="Asta Smile Logo"
+              className="h-full w-auto object-contain"
+            />
+          </picture>
+          <picture className={`h-full w-auto object-contain absolute left-0 transition-opacity duration-1000 ease-in-out ${logoType === 'arabic' ? 'opacity-100' : 'opacity-0'}`}>
+            <source srcSet="/images/logo/dark_theme/dark arabic logo.avif" type="image/avif" />
+            <source srcSet="/images/logo/dark_theme/dark arabic logo.webp" type="image/webp" />
+            <img
+              src="/images/logo/dark_theme/dark arabic logo.png"
+              alt="Asta Smile Logo Arabic"
+              className="h-full w-auto object-contain"
+            />
+          </picture>
         </a>
         <nav className="hidden lg:flex items-center gap-10" aria-label="Main Navigation">
           <a className={getLinkClasses('/')} href="/">

@@ -24,16 +24,24 @@ export default function Footer() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 max-w-7xl mx-auto">
         <div className="col-span-1 md:col-span-1">
           <div className="mb-8 h-10 flex items-center relative w-32">
-            <img 
-              src="/images/logo/dark_theme/dark logo.png" 
-              alt="Asta Smile Logo" 
-              className={`h-10 w-auto object-contain absolute left-0 transition-opacity duration-1000 ease-in-out ${logoType === 'english' ? 'opacity-100' : 'opacity-0'}`}
-            />
-            <img 
-              src="/images/logo/dark_theme/dark arabic logo.png" 
-              alt="Asta Smile Logo Arabic" 
-              className={`h-10 w-auto object-contain absolute left-0 transition-opacity duration-1000 ease-in-out ${logoType === 'arabic' ? 'opacity-100' : 'opacity-0'}`}
-            />
+            <picture className={`h-10 w-auto object-contain absolute left-0 transition-opacity duration-1000 ease-in-out ${logoType === 'english' ? 'opacity-100' : 'opacity-0'}`}>
+              <source srcSet="/images/logo/dark_theme/dark logo.avif" type="image/avif" />
+              <source srcSet="/images/logo/dark_theme/dark logo.webp" type="image/webp" />
+              <img 
+                src="/images/logo/dark_theme/dark logo.png" 
+                alt="Asta Smile Logo" 
+                className="h-10 w-auto object-contain"
+              />
+            </picture>
+            <picture className={`h-10 w-auto object-contain absolute left-0 transition-opacity duration-1000 ease-in-out ${logoType === 'arabic' ? 'opacity-100' : 'opacity-0'}`}>
+              <source srcSet="/images/logo/dark_theme/dark arabic logo.avif" type="image/avif" />
+              <source srcSet="/images/logo/dark_theme/dark arabic logo.webp" type="image/webp" />
+              <img 
+                src="/images/logo/dark_theme/dark arabic logo.png" 
+                alt="Asta Smile Logo Arabic" 
+                className="h-10 w-auto object-contain"
+              />
+            </picture>
           </div>
           <div className="space-y-4 mb-10">
             <button
