@@ -26,25 +26,22 @@ export default function InkBleed({
     if (!el) return;
 
     const rect = el.getBoundingClientRect();
-    const isInView = rect.top < window.innerHeight && rect.bottom > 0;
-    const effectiveDelay = isInView ? Math.min(delay, 0.2) : delay;
+    const inView = rect.top < window.innerHeight && rect.bottom > 0;
 
-    gsap.to(el, {
-      filter: 'blur(0px)',
-      opacity: 1,
-      scale: 1,
-      duration: isInView ? 0.8 : 1.5,
-      delay: effectiveDelay,
+    if (inView) return;
+
+    gsap.from(el, {
+      filter: 'blur(20px)',
+      opacity: 0,
+      scale: 0.9,
+      duration: 1.5,
+      delay,
       ease: 'power2.out',
-      ...(isInView
-        ? {}
-        : {
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
-            },
-          }),
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%',
+        toggleActions: 'play none none reverse',
+      },
     });
 
     return () => {
@@ -54,9 +51,5 @@ export default function InkBleed({
     };
   }, [delay]);
 
-  return createElement(Tag, {
-    ref,
-    className,
-    style: { filter: 'blur(20px)', opacity: 0, transform: 'scale(0.9)' },
-  }, children);
+  return createElement(Tag, { ref, className }, children);
 }

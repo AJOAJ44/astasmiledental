@@ -61,38 +61,28 @@ export default function TextReveal({
 
     if (!spans.length) return;
 
-    const fromY = 60;
-    const fromRotateX = from === 'center' ? 30 : from === 'end' ? 30 : -30;
-
     const rect = el.getBoundingClientRect();
     const isInView = rect.top < window.innerHeight && rect.bottom > 0;
 
-    if (isInView) {
-      gsap.from(spans, {
-        opacity: 0,
-        y: fromY,
-        rotateX: fromRotateX,
-        duration,
-        stagger,
-        delay,
-        ease: 'power4.out',
-      });
-    } else {
-      gsap.from(spans, {
-        opacity: 0,
-        y: fromY,
-        rotateX: fromRotateX,
-        duration,
-        stagger,
-        delay,
-        ease: 'power4.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        },
-      });
-    }
+    if (isInView) return;
+
+    const fromY = 60;
+    const fromRotateX = from === 'center' ? 30 : from === 'end' ? 30 : -30;
+
+    gsap.from(spans, {
+      opacity: 0,
+      y: fromY,
+      rotateX: fromRotateX,
+      duration,
+      stagger,
+      delay,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%',
+        toggleActions: 'play none none reverse',
+      },
+    });
 
     return () => {
       ScrollTrigger.getAll().forEach((st) => {

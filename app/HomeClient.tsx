@@ -34,7 +34,6 @@ export default function Home() {
           />
           <div className="max-w-7xl mx-auto px-[21px] sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-16 items-center z-10">
             <div className="lg:col-span-7">
-              <ScrollReveal variant="fade-up" duration={0.8}>
                 <motion.span
                   className="inline-flex items-center gap-2 px-4 py-2 bg-white/50 backdrop-blur-md border text-secondary font-label-sm rounded-full mb-8 shadow-sm font-semibold"
                   animate={{ borderColor: ['rgba(15,34,74,0.2)', 'rgba(15,34,74,0.6)', 'rgba(15,34,74,0.2)'], boxShadow: ['0 0 8px rgba(15,34,74,0.08)', '0 0 20px rgba(15,34,74,0.2)', '0 0 8px rgba(15,34,74,0.08)'] }}
@@ -43,7 +42,6 @@ export default function Home() {
                   <span className="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
                   Dubai's best Hollywood Smile &amp; Veneers Clinic
                 </motion.span>
-              </ScrollReveal>
               <div>
                 <InkBleed
                   as="h1"
@@ -72,7 +70,6 @@ export default function Home() {
                   Located in the heart of Barsha, Dubai, Dr. Alaeddin Samir delivers world-class cosmetic and general dentistry. From Hollywood Smiles to dental implants, teeth whitening, and emergency care — we bring confidence back to your smile.
                 </TextReveal>
               </div>
-              <ScrollReveal variant="fade-up" delay={0.2} duration={0.6}>
                 <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6">
                   <motion.a
                     href="/booking"
@@ -97,11 +94,10 @@ export default function Home() {
                     View Results
                   </motion.button>
                 </div>
-              </ScrollReveal>
 
             </div>
             <div className="lg:col-span-5 relative">
-              <ScrollReveal variant="scale-up" delay={0.1} duration={0.8}>
+              <ScrollReveal variant="fade-up" delay={0} duration={0.5}>
                 <div className="absolute -top-20 -right-20 w-80 h-80 bg-secondary-container/30 rounded-full blur-[100px] animate-pulse"></div>
                 <motion.div
                   className="absolute -bottom-20 -left-20 w-80 h-80 bg-primary-container/20 rounded-full blur-[100px]"
