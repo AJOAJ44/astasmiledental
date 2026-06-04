@@ -1,14 +1,19 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 
-interface ImageComparisonProps {
-  beforeImage: string;
-  afterImage: string;
-  altBefore?: string;
-  altAfter?: string;
-}
+// interface ImageComparisonProps {
+//   beforeImage: string;
+//   afterImage: string;
+//   altBefore?: string;
+//   altAfter?: string;
+// }
 
 // This component takes two image URLs (before and after) and creates a slider to compare them.
-export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before', altAfter = 'After' }: ImageComparisonProps) => {
+export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before', altAfter = 'After' }: {
+    beforeImage: string;
+    afterImage: string;
+    altBefore?: string;
+    altAfter?: string;
+}) => {
     // State to track the slider's position (from 0 to 100)
     const [sliderPosition, setSliderPosition] = useState(50);
     // State to track if the user is currently dragging the slider
@@ -21,7 +26,7 @@ export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before',
     const handleMove = useCallback((clientX: number) => {
         // If not dragging or no container ref, do nothing
         if (!isDragging || !containerRef.current) return;
-        
+
         // Get the bounding box of the container
         const rect = containerRef.current.getBoundingClientRect();
         // Calculate the new slider position as a percentage
@@ -29,7 +34,7 @@ export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before',
 
         // Clamp the position to be between 0 and 100 to prevent it from going out of bounds
         newPosition = Math.max(0, Math.min(100, newPosition));
-        
+
         setSliderPosition(newPosition);
     }, [isDragging]);
 
@@ -37,7 +42,7 @@ export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before',
     const handleMouseDown = () => setIsDragging(true);
     const handleMouseUp = () => setIsDragging(false);
     const handleMouseMove = (e: React.MouseEvent) => handleMove(e.clientX);
-    
+
     // Touch event handlers
     const handleTouchStart = () => setIsDragging(true);
     const handleTouchEnd = () => setIsDragging(false);
@@ -54,7 +59,7 @@ export const ImageComparison = ({ beforeImage, afterImage, altBefore = 'Before',
     }, [handleMouseUp]);
 
     return (
-        <div 
+        <div
             ref={containerRef}
             className="relative w-full max-w-4xl mx-auto select-none rounded-xl overflow-hidden shadow-2xl"
             onMouseMove={handleMouseMove}
