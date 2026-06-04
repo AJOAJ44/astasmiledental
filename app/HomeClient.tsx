@@ -55,7 +55,7 @@ export default function Home() {
                 <InkBleed
                   as="span"
                   className="font-h1 font-black text-4xl sm:text-5xl md:text-h1 leading-[1.05] tracking-tighter mb-8 block text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#0f224a] to-secondary"
-                  delay={0.3}
+                  delay={0.1}
                 >
                   Over <Counter from={5000} to={42000} duration={2} /> Treatments by Dr. Alaeddin Samir
                 </InkBleed>
@@ -67,12 +67,12 @@ export default function Home() {
                   type="words"
                   stagger={0.06}
                   duration={0.5}
-                  delay={1.2}
+                  delay={0.4}
                 >
                   Located in the heart of Barsha, Dubai, Dr. Alaeddin Samir delivers world-class cosmetic and general dentistry. From Hollywood Smiles to dental implants, teeth whitening, and emergency care — we bring confidence back to your smile.
                 </TextReveal>
               </div>
-              <ScrollReveal variant="fade-up" delay={0.45} duration={0.8}>
+              <ScrollReveal variant="fade-up" delay={0.2} duration={0.6}>
                 <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6">
                   <motion.a
                     href="/booking"
@@ -101,7 +101,7 @@ export default function Home() {
 
             </div>
             <div className="lg:col-span-5 relative">
-              <ScrollReveal variant="scale-up" delay={0.3} duration={1}>
+              <ScrollReveal variant="scale-up" delay={0.1} duration={0.8}>
                 <div className="absolute -top-20 -right-20 w-80 h-80 bg-secondary-container/30 rounded-full blur-[100px] animate-pulse"></div>
                 <motion.div
                   className="absolute -bottom-20 -left-20 w-80 h-80 bg-primary-container/20 rounded-full blur-[100px]"
@@ -117,6 +117,9 @@ export default function Home() {
                         className="w-full aspect-[1/1] sm:aspect-[3/4] lg:aspect-[4/5] object-cover max-h-[60vh] sm:max-h-[70vh]"
                         alt="Asta Smile Clinic"
                         src="/images/Dp/laptop.jpg"
+                        fetchPriority="high"
+                        loading="eager"
+                        decoding="async"
                       />
                     </picture>
                   </Parallax>
@@ -141,10 +144,12 @@ export default function Home() {
           </div>
         </section>
 
-        <MarqueeTicker />
+        <div style={{ contentVisibility: 'auto' }}>
+          <MarqueeTicker />
+        </div>
 
         {/* Before & After Slider */}
-        <section id="results" className="py-16 md:py-[120px] bg-surface relative overflow-hidden">
+        <section id="results" className="py-16 md:py-[120px] bg-surface relative overflow-hidden" style={{ contentVisibility: 'auto' }}>
           <motion.div
             className="absolute inset-0 pointer-events-none"
             animate={{
@@ -168,7 +173,7 @@ export default function Home() {
         </section>
 
         {/* Why Choose Us / Bento Grid */}
-        <section className="py-16 md:py-[120px] bg-surface relative overflow-hidden">
+        <section className="py-16 md:py-[120px] bg-surface relative overflow-hidden" style={{ contentVisibility: 'auto' }}>
           <motion.div
             className="absolute inset-0 pointer-events-none"
             animate={{
@@ -392,7 +397,7 @@ export default function Home() {
         </section>
 
         {/* CTA Section */}
-        <section id="book-appointment" className="py-16 md:py-[120px] bg-surface relative overflow-hidden">
+        <section id="book-appointment" className="py-16 md:py-[120px] bg-surface relative overflow-hidden" style={{ contentVisibility: 'auto' }}>
           <motion.div
             className="absolute inset-0 pointer-events-none"
             animate={{
@@ -462,7 +467,7 @@ export default function Home() {
         </section>
 
         {/* Instagram Video Section */}
-        <section className="py-16 md:py-[120px] bg-surface relative overflow-hidden">
+        <section className="py-16 md:py-[120px] bg-surface relative overflow-hidden" style={{ contentVisibility: 'auto' }}>
           <motion.div
             className="absolute inset-0 pointer-events-none"
             animate={{

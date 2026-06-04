@@ -25,18 +25,26 @@ export default function InkBleed({
     const el = ref.current;
     if (!el) return;
 
+    const rect = el.getBoundingClientRect();
+    const isInView = rect.top < window.innerHeight && rect.bottom > 0;
+    const effectiveDelay = isInView ? Math.min(delay, 0.2) : delay;
+
     gsap.to(el, {
       filter: 'blur(0px)',
       opacity: 1,
       scale: 1,
-      duration: 1.5,
-      delay,
+      duration: isInView ? 0.8 : 1.5,
+      delay: effectiveDelay,
       ease: 'power2.out',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 85%',
-        toggleActions: 'play none none reverse',
-      },
+      ...(isInView
+        ? {}
+        : {
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 85%',
+              toggleActions: 'play none none reverse',
+            },
+          }),
     });
 
     return () => {
